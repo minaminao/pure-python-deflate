@@ -10,7 +10,7 @@ pip install .
 ## Usage
 
 ```python
-from deflate_py import compress, decompress
+from pure_deflate import compress, decompress
 
 compressed = compress(b"Hello")
 print(f"{  compressed = }")

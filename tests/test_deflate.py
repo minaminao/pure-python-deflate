@@ -9,7 +9,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-import deflate_py
+import pure_deflate
 
 
 def zlib_raw_compress(data: bytes, level: int = 6) -> bytes:
@@ -40,8 +40,8 @@ class TestDeflateInterop(unittest.TestCase):
     def test_roundtrip_self(self) -> None:
         for data in self._samples():
             with self.subTest(size=len(data)):
-                compressed = deflate_py.compress(data)
-                restored = deflate_py.decompress(compressed)
+                compressed = pure_deflate.compress(data)
+                restored = pure_deflate.decompress(compressed)
                 self.assertEqual(restored, data)
 
     def test_vs_zlib_decompress(self) -> None:
@@ -49,13 +49,13 @@ class TestDeflateInterop(unittest.TestCase):
             for level in [1, 6, 9]:
                 with self.subTest(size=len(data), level=level):
                     compressed = zlib_raw_compress(data, level=level)
-                    restored = deflate_py.decompress(compressed)
+                    restored = pure_deflate.decompress(compressed)
                     self.assertEqual(restored, data)
 
     def test_vs_zlib_compress(self) -> None:
         for data in self._samples():
             with self.subTest(size=len(data)):
-                compressed = deflate_py.compress(data)
+                compressed = pure_deflate.compress(data)
                 restored = zlib_raw_decompress(compressed)
                 self.assertEqual(restored, data)
 
